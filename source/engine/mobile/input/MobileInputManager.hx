@@ -53,14 +53,21 @@ class MobileInputManager extends FlxTypedSpriteGroup<TouchButton>
 
 	override public function update(elapsed:Float):Void
 	{
+		#if !desktop
 		followInput();
+		#end
 		super.update(elapsed);
 	}
 
 	override public function draw():Void
 	{
+		#if desktop
+		// Desktop has no reliable touch stream, so never hide the controls there
+		super.draw();
+		#else
 		if (shown)
 			super.draw();
+		#end
 	}
 
 	function followInput():Void
