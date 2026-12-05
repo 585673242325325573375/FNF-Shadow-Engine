@@ -1,5 +1,11 @@
 name: Release
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      windows_only:
+        description: 'Only build Windows x86_64 (skips the other platforms)'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -11,6 +17,7 @@ env:
 jobs:
   build:
     name: ${{ matrix.name }}
+    if: ${{ !inputs.windows_only || matrix.name == 'Windows x86_64' }}
     uses: ./.github/workflows/build.yml
     strategy:
       matrix:

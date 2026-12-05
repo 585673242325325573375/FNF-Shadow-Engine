@@ -45,6 +45,19 @@ jobs:
         with:
           submodules: true
 
+      - name: Cache Haxe libraries and hxcpp objects
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.haxelib
+            ~/haxelib
+            ~/.hxcpp
+            ~/AppData/Local/hxcpp
+          key: ${{ runner.os }}-${{ inputs.name }}-haxe-${{ env.HAXE_VERSION }}-${{ hashFiles('hmm.json') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ inputs.name }}-haxe-${{ env.HAXE_VERSION }}-
+            ${{ runner.os }}-haxe-${{ env.HAXE_VERSION }}-
+
       - name: Setup Haxe
         uses: ShadowEngineTeam/setup-haxe@main
         with:
