@@ -302,15 +302,6 @@ class TypedTouchButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 
 			if (checkInput(mouse, button, button.justPressedPosition, camera))
 				return true;
-			#elseif desktop
-			var mouse = FlxG.mouse;
-
-			for (zone in deadZones)
-				if (zone != null && zone.overlapsPoint(mouse.getWorldPosition(camera, _point), true, camera))
-					return false;
-
-			if (checkInput(mouse, mouse, mouse.justPressedPosition, camera))
-				return true;
 			#else
 			for (touch in FlxG.touches.list)
 			{
