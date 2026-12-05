@@ -11,7 +11,7 @@ env:
 
 jobs:
   build:
-    name: Windows x86_64
+    name: ${{ matrix.name }}
     uses: ./.github/workflows/build.yml
     strategy:
       matrix:
@@ -22,6 +22,16 @@ jobs:
             assetType: BC
             artifactName: windowsBuild-x86_64
             artifactPath: export\release\windows\bin\*
+    secrets:
+      SE_KEYSTORE_FILE: ${{ secrets.SE_KEYSTORE_FILE }}
+      SE_KEYSTORE_INFO_FILE: ${{ secrets.SE_KEYSTORE_INFO_FILE }}
+    with:
+      name: ${{ matrix.name }}
+      os: ${{ matrix.os }}
+      buildArgs: ${{ matrix.buildArgs }}
+      assetType: ${{ matrix.assetType }}
+      artifactName: ${{ matrix.artifactName }}
+      artifactPath: ${{ matrix.artifactPath }}
 
   Releaser:
     name: Release
