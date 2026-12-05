@@ -90,7 +90,7 @@ class TouchUtil
 		var value:Int = untyped __cpp__('shadow_web_touch_detected()');
 		return value != 0;
 		#else
-		return FlxG.onMobile;
+		return #if desktop true #else FlxG.onMobile #end;
 		#end
 	}
 
