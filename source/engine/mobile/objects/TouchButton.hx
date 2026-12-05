@@ -291,7 +291,7 @@ class TypedTouchButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 	{
 		for (camera in cameras)
 		{
-			#if mac
+			#if (mac || desktop)
 			var button = FlxMouseButton.getByID(FlxMouseButtonID.LEFT);
 			var mouse = FlxG.mouse;
 			var worldPos:FlxPoint = mouse.getWorldPosition(camera, _point);
